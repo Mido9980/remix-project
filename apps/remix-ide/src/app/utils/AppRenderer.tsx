@@ -6,6 +6,7 @@
 
 import React from 'react';
 import { createRoot, Root } from 'react-dom/client';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { TrackingProvider } from '../contexts/TrackingContext';
 import { Preload } from '../components/preload';
 import { GitHubPopupCallback } from '../pages/GitHubPopupCallback';
@@ -33,12 +34,14 @@ export function renderApp(options: RenderAppOptions): Root | null {
     root.render(
       <TrackingProvider trackingFunction={trackingFunction}>
         <GitHubPopupCallback />
+        <SpeedInsights />
       </TrackingProvider>
     );
   } else {
     root.render(
       <TrackingProvider trackingFunction={trackingFunction}>
         <Preload root={root} trackingFunction={trackingFunction} />
+        <SpeedInsights />
       </TrackingProvider>
     );
   }
